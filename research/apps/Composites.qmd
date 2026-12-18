@@ -1,7 +1,9 @@
-
-# Resin Transfer Moulding (RTM)
+---
+title: "Resin Transfer Moulding (RTM)"
+---
 
 ::: {.callout-note title="👥 Collaborators"}
+- *Shuang Yan (University of Nottingham)*
 - *Michael Causon (School of Mathematical Sciences, University of Nottingham)*
 - *Andreas Endruweit (Composites Group, Faculty of Engineering, University of Nottingham)*
 - *Mikhail Matveev (Composites Group, Faculty of Engineering, University of Nottingham)*
@@ -9,15 +11,23 @@
 
 :::
 
-Much of my work has been motivated by the application of inverse problem methodology to Resin Transfer Moulding (RTM). In particular, the goal is to characterise local variations in permeability and porosity within a fibre reinforcement using in-process measurements, such as pressure data and resin front position, collected during the infusion process.
+As resin spreads through a fibre reinforcement, variations in permeability and porosity affect how quickly the mould fills. We use pressure measurements and observations of the advancing resin front to estimate these properties during infusion.
 
-Our initial work applied Ensemble Kalman Inversion (EKI) to infer permeability fields and compared its performance with Sequential Monte Carlo methods using synthetic experiments [@RTM]. We subsequently combined EKI with level-set parameterisations and demonstrated, using real experimental data, that this approach can be highly effective for identifying defects in composite materials [@MATVEEV2021106323; see Figure @fig-porosity].
-
-More recently, we have explored deep learning approaches to accelerate the inversion process, motivated by the need for real-time inference in practical applications in order to inform active control strategies. In [@CAUSON2024108355], we employed a shallow neural network to learn the forward map over a parametrised domain consisting of 81 zones and to estimate spatially varying permeability and porosity. To extend this approach to the infinite-dimensional setting, where entire functions must be inferred, we developed a DeepONet-based surrogate model in [@Deep], which enables efficient emulation of the forward map and facilitates fast Bayesian inversion.
-
+We first compared Ensemble Kalman Inversion (EKI) with Sequential Monte Carlo methods on synthetic data [@RTM]. We then combined EKI with level-set parameterisations to identify defects from laboratory measurements [@MATVEEV2021106323]. @fig-porosity shows the reconstructed porosity.
 
 ![Inferred Porosity](Figs_for_MRE/rtm.svg){#fig-porosity width="70%" fig-align="center"}
 
+## Fast inversion during resin infusion
+
+We first used a shallow neural network to estimate permeability and porosity across 81 zones of a fibre reinforcement [@CAUSON2024108355]. In a study of complex three-dimensional preforms, we used a recurrent network to predict pressure histories and infer permeability from synthetic measurements [@YAN2026109783].
+
+In our 2026 [DeepONet paper](https://doi.org/10.1016/j.cma.2026.118988), we combined a neural operator with EKI to recover spatial variations in permeability and porosity [@Deep]. The emulator lets us change the sensor layout without retraining. In tests with synthetic and experimental data, it reduced the computation time by several orders of magnitude.
+
+[Source code](https://github.com/Marco-Iglesias-Nottingham/DeepONetEKI_RTM) · [Data and trained models](https://doi.org/10.5281/zenodo.19318309)
+
+## Uncertainty in permeability estimates
+
+We also developed a [variational Bayesian approach](../BI.qmd) for moving boundary Darcy flow [@Causon2026Variational]. It uses pressure observations to reconstruct permeability and quantify the uncertainty in the reconstruction as the resin front advances.
 
 ::: {.callout-note title="References"}
 ::: {#refs}

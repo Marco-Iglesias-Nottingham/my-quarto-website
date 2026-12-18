@@ -6,6 +6,8 @@ I began working on Bayesian inversion during my postdoctoral research at the Uni
 
 In subsequent work, I explored Sequential Monte Carlo methods for Bayesian inversion in the context of resin infusion into fibre reinforcements [@RTM], motivated by applications in composite manufacturing. I have also investigated transform particle filters and related ensemble-based particle methods in [@Ruchi_2019], with a focus on scalable inference in high-dimensional settings.
 
+With Michael Causon and Michael Tretyakov, I developed a variational approach to estimating permeability from pressure measurements as resin fills a mould [@Causon2026Variational]. We use one representer per observation to compute a maximum a posteriori estimate and approximate the posterior covariance. This lets us solve the linear systems for each update in the space of observations, even when the permeability field is discretised on a fine mesh.
+
 ::: {.callout-note title="References"}
 ::: {#refs}
 :::

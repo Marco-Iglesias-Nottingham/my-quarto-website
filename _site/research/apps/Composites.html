@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>composites – Marco Iglesias</title>
+<title>Resin Transfer Moulding (RTM) – Marco Iglesias</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -245,11 +245,25 @@ div.csl-indent {
 <!-- main -->
 <main class="content column-page-right" id="quarto-document-content">
 
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../research/apps/Composites.html">Applications</a></li><li class="breadcrumb-item"><a href="../../research/apps/Composites.html">Resin Transfer Moulding (RTM)</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Resin Transfer Moulding (RTM)</h1>
+</div>
 
 
 
-<section id="resin-transfer-moulding-rtm" class="level1">
-<h1>Resin Transfer Moulding (RTM)</h1>
+<div class="quarto-title-meta column-page-right">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
 <div class="callout callout-style-default callout-note callout-titled" title="👥 Collaborators">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -261,6 +275,7 @@ div.csl-indent {
 </div>
 <div class="callout-body-container callout-body">
 <ul>
+<li><em>Shuang Yan (University of Nottingham)</em></li>
 <li><em>Michael Causon (School of Mathematical Sciences, University of Nottingham)</em></li>
 <li><em>Andreas Endruweit (Composites Group, Faculty of Engineering, University of Nottingham)</em></li>
 <li><em>Mikhail Matveev (Composites Group, Faculty of Engineering, University of Nottingham)</em></li>
@@ -268,9 +283,8 @@ div.csl-indent {
 </ul>
 </div>
 </div>
-<p>Much of my work has been motivated by the application of inverse problem methodology to Resin Transfer Moulding (RTM). In particular, the goal is to characterise local variations in permeability and porosity within a fibre reinforcement using in-process measurements, such as pressure data and resin front position, collected during the infusion process.</p>
-<p>Our initial work applied Ensemble Kalman Inversion (EKI) to infer permeability fields and compared its performance with Sequential Monte Carlo methods using synthetic experiments <span class="citation" data-cites="RTM"><a href="#ref-RTM" role="doc-biblioref">[1]</a></span>. We subsequently combined EKI with level-set parameterisations and demonstrated, using real experimental data, that this approach can be highly effective for identifying defects in composite materials , <a href="#fig-porosity" class="quarto-xref">see Figure&nbsp;1</a>.</p>
-<p>More recently, we have explored deep learning approaches to accelerate the inversion process, motivated by the need for real-time inference in practical applications in order to inform active control strategies. In <span class="citation" data-cites="CAUSON2024108355"><a href="#ref-CAUSON2024108355" role="doc-biblioref">[2]</a></span>, we employed a shallow neural network to learn the forward map over a parametrised domain consisting of 81 zones and to estimate spatially varying permeability and porosity. To extend this approach to the infinite-dimensional setting, where entire functions must be inferred, we developed a DeepONet-based surrogate model in <span class="citation" data-cites="Deep"><a href="#ref-Deep" role="doc-biblioref">[3]</a></span>, which enables efficient emulation of the forward map and facilitates fast Bayesian inversion.</p>
+<p>As resin spreads through a fibre reinforcement, variations in permeability and porosity affect how quickly the mould fills. We use pressure measurements and observations of the advancing resin front to estimate these properties during infusion.</p>
+<p>We first compared Ensemble Kalman Inversion (EKI) with Sequential Monte Carlo methods on synthetic data <span class="citation" data-cites="RTM"><a href="#ref-RTM" role="doc-biblioref">[1]</a></span>. We then combined EKI with level-set parameterisations to identify defects from laboratory measurements <span class="citation" data-cites="MATVEEV2021106323"><a href="#ref-MATVEEV2021106323" role="doc-biblioref">[2]</a></span>. <a href="#fig-porosity" class="quarto-xref">Figure&nbsp;1</a> shows the reconstructed porosity.</p>
 <div id="fig-porosity" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-porosity-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -281,6 +295,15 @@ Figure&nbsp;1: Inferred Porosity
 </figcaption>
 </figure>
 </div>
+<section id="fast-inversion-during-resin-infusion" class="level2">
+<h2 class="anchored" data-anchor-id="fast-inversion-during-resin-infusion">Fast inversion during resin infusion</h2>
+<p>We first used a shallow neural network to estimate permeability and porosity across 81 zones of a fibre reinforcement <span class="citation" data-cites="CAUSON2024108355"><a href="#ref-CAUSON2024108355" role="doc-biblioref">[3]</a></span>. In a study of complex three-dimensional preforms, we used a recurrent network to predict pressure histories and infer permeability from synthetic measurements <span class="citation" data-cites="YAN2026109783"><a href="#ref-YAN2026109783" role="doc-biblioref">[4]</a></span>.</p>
+<p>In our 2026 <a href="https://doi.org/10.1016/j.cma.2026.118988">DeepONet paper</a>, we combined a neural operator with EKI to recover spatial variations in permeability and porosity <span class="citation" data-cites="Deep"><a href="#ref-Deep" role="doc-biblioref">[5]</a></span>. The emulator lets us change the sensor layout without retraining. In tests with synthetic and experimental data, it reduced the computation time by several orders of magnitude.</p>
+<p><a href="https://github.com/Marco-Iglesias-Nottingham/DeepONetEKI_RTM">Source code</a> · <a href="https://doi.org/10.5281/zenodo.19318309">Data and trained models</a></p>
+</section>
+<section id="uncertainty-in-permeability-estimates" class="level2">
+<h2 class="anchored" data-anchor-id="uncertainty-in-permeability-estimates">Uncertainty in permeability estimates</h2>
+<p>We also developed a <a href="../../research/BI.html">variational Bayesian approach</a> for moving boundary Darcy flow <span class="citation" data-cites="Causon2026Variational"><a href="#ref-Causon2026Variational" role="doc-biblioref">[6]</a></span>. It uses pressure observations to reconstruct permeability and quantify the uncertainty in the reconstruction as the resin front advances.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="References">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -295,11 +318,20 @@ References
 <div id="ref-RTM" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[1] </div><div class="csl-right-inline">M. Iglesias, M. Park, and M. V. Tretyakov, <span>“Bayesian inversion in resin transfer molding,”</span> <em>Inverse Problems</em>, vol. 34, no. 10, p. 105002, Jul. 2018, doi: <a href="https://doi.org/10.1088/1361-6420/aad1cc">10.1088/1361-6420/aad1cc</a>.</div>
 </div>
+<div id="ref-MATVEEV2021106323" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">M. Y. Matveev, A. Endruweit, A. C. Long, M. A. Iglesias, and M. V. Tretyakov, <span>“Bayesian inversion algorithm for estimating local variations in permeability and porosity of reinforcements using experimental data,”</span> <em>Composites Part A: Applied Science and Manufacturing</em>, vol. 143, p. 106323, 2021, doi: <a href="https://doi.org/10.1016/j.compositesa.2021.106323">https://doi.org/10.1016/j.compositesa.2021.106323</a>.</div>
+</div>
 <div id="ref-CAUSON2024108355" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div><div class="csl-right-inline">M. E. Causon, M. A. Iglesias, M. Y. Matveev, A. Endruweit, and M. V. Tretyakov, <span>“Real-time <span>B</span>ayesian inversion in resin transfer moulding using neural surrogates,”</span> <em>Composites Part A: Applied Science and Manufacturing</em>, vol. 185, p. 108355, 2024, doi: <a href="https://doi.org/10.1016/j.compositesa.2024.108355">https://doi.org/10.1016/j.compositesa.2024.108355</a>.</div>
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">M. E. Causon, M. A. Iglesias, M. Y. Matveev, A. Endruweit, and M. V. Tretyakov, <span>“Real-time <span>B</span>ayesian inversion in resin transfer moulding using neural surrogates,”</span> <em>Composites Part A: Applied Science and Manufacturing</em>, vol. 185, p. 108355, 2024, doi: <a href="https://doi.org/10.1016/j.compositesa.2024.108355">https://doi.org/10.1016/j.compositesa.2024.108355</a>.</div>
+</div>
+<div id="ref-YAN2026109783" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">S. Yan, M. Y. Matveev, M. E. Causon, A. Endruweit, M. A. Iglesias, and M. V. Tretyakov, <span>“Deep learning surrogates for resin impregnation of <span>3D</span> preforms with complex geometry and non-uniform material properties,”</span> <em>Composites Part A: Applied Science and Manufacturing</em>, vol. 206, p. 109783, 2026, doi: <a href="https://doi.org/10.1016/j.compositesa.2026.109783">10.1016/j.compositesa.2026.109783</a>.</div>
 </div>
 <div id="ref-Deep" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[3] </div><div class="csl-right-inline">M. A. Iglesias, Michael. E. Causon, M. Y. Matveev, A. Endruweit, and M. V. Tretyakov, <span>“DeepONet-accelerated <span>B</span>ayesian inversion for moving boundary problems.”</span> 2025. Available: <a href="https://arxiv.org/abs/2512.20268">https://arxiv.org/abs/2512.20268</a></div>
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">M. A. Iglesias, M. E. Causon, M. Y. Matveev, A. Endruweit, and M. V. Tretyakov, <span>“<span>DeepONet</span>-accelerated <span>Bayesian</span> inversion for moving boundary problems,”</span> <em>Computer Methods in Applied Mechanics and Engineering</em>, vol. 457, p. 118988, 2026, doi: <a href="https://doi.org/10.1016/j.cma.2026.118988">10.1016/j.cma.2026.118988</a>.</div>
+</div>
+<div id="ref-Causon2026Variational" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">M. E. Causon, M. A. Iglesias, and M. V. Tretyakov, <span>“A variational framework for <span>Bayesian</span> inversion in moving boundary <span>Darcy</span> flow.”</span> arXiv preprint, Aug. 2026. Available: <a href="https://arxiv.org/abs/2608.05317">https://arxiv.org/abs/2608.05317</a></div>
 </div>
 </div>
 </div>

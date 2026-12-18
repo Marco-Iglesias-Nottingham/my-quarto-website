@@ -11,9 +11,19 @@ title: "Electrical Resistivity Tomography"
 :::
 
 
-We have applied Ensemble Kalman Inversion (EKI) combined with level-set parameterizations to infer subsurface electrical properties from Electrical Resistivity Tomography (ERT) data [@Tso1], and subsequently extended this framework to Induced Polarization measurements [@Tso2]. Our numerical experiments demonstrate that, in contrast to standard smoothness-constrained optimization approaches, the level-set formulation enables more accurate identification of interfaces between different lithofacies.
+## INSIGHT {#insight}
 
-![Right: Inference of electrical Resistivity (Eggborough field) Left: Other imaging modalities to cross-validate EKI](Figs_for_MRE/ERT1.svg){fig-alt="Schematic diagram" width="70%"}
+Rainwater entering a slope can change the electrical resistivity of the ground before any movement is visible. In **Intelligent Subsurface Imaging for GeoHazard Tracking (INSIGHT)**, we are developing methods to map these changes from repeated electrical resistivity tomography (ERT) surveys.
+
+Our first case study is the Hollin Hill landslide observatory in North Yorkshire. We are combining [Bayesian inversion](../BI.qmd) with [deep learning emulators](../Emulators.qmd) to estimate how resistivity changes over time and how uncertain those estimates are. Our aim is to interpret the measurements quickly enough to track changes in subsurface moisture in near real time.
+
+I lead the project at the University of Nottingham in collaboration with the British Geological Survey, the UK Centre for Ecology & Hydrology and Lancaster University. The Natural Environment Research Council (NERC) funds the project through Phase 1 of its Artificial Intelligence for Environmental Science programme (October 2026 – March 2028).
+
+## Imaging subsurface interfaces
+
+We have applied Ensemble Kalman Inversion (EKI) combined with level-set parameterisations to infer subsurface electrical properties from ERT data [@Tso1], and subsequently extended this framework to Induced Polarization measurements [@Tso2]. Our numerical experiments demonstrate that, in contrast to standard smoothness-constrained optimisation approaches, the level-set formulation enables more accurate identification of interfaces between different lithofacies.
+
+![At Eggborough, we compared the resistivity inferred using EKI (right) with independent imaging data (left).](Figs_for_MRE/ERT1.svg){fig-alt="Comparison of subsurface images and the EKI resistivity reconstruction at Eggborough." width="70%"}
 
 
 ::: {.callout-note title="References"}

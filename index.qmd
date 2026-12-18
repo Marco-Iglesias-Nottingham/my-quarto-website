@@ -34,6 +34,8 @@ I am an Associate Professor of Scientific Computation in the [School of Mathemat
 
 My work is motivated by applications in composite manufacturing, geophysics, civil engineering, and medical imaging.
 
+I lead [INSIGHT](research/apps/ERT.qmd#insight), a NERC-funded project using electrical measurements to track changes in moisture beneath slopes and embankments.
+
 
 :::
 ::::

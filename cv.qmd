@@ -89,6 +89,14 @@ University of Texas at Austin
 
 ## Grants and Funding
 
+**[INSIGHT — Intelligent Subsurface Imaging for GeoHazard Tracking](research/apps/ERT.qmd#insight)**
+<br>
+Natural Environment Research Council (NERC), Artificial Intelligence for Environmental Science, Phase 1
+<br>
+Principal Investigator, £320K (£400K full economic cost)
+<br>
+10/2026 – 03/2028
+
 **Bringing the Cosmos to the Lab: Explaining via Analogue Gravity Quantum Simulators**
 <br>
 The Royal Society (APEX award), Co-I, <span class="tabular">£90K</span>
@@ -216,7 +224,7 @@ University of Warwick
 
 -  Parag Wate, 2016 - 2019 
 
--  Lia de Simone 2014 - 1017
+- Lia de Simon, 2014 - 2017
 
 -  David Garcia Crevillen,	2012 - 2015
 
@@ -277,7 +285,7 @@ ICIAM 2023, August 24th, 2023.
 
 **Ensemble Kalman Inversion for the Characterisation of Thermal Bridges in Buildings’ Walls**
 <br>
-IAM CSE23, 28th February, 2023
+SIAM CSE23, 28th February, 2023
 
 **Full-waveform inversion for ground penetrating radar via ensemble Kalman inversion**
 Rich and Nonlinear Tomography (RNT) in Radar, Astronomy and Geophysics, 1st February, 2023.

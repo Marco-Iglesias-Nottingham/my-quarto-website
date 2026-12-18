@@ -4,6 +4,10 @@ page-layout: full
 ---
 
 
+## Current project
+
+[**INSIGHT — Intelligent Subsurface Imaging for GeoHazard Tracking**](apps/ERT.qmd#insight) brings together electrical resistivity tomography, Bayesian inversion and machine learning to monitor slopes and embankments.
+
 ::: {.grid}
 ::: {.g-col-6}
 ## 🔧 Methods

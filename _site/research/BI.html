@@ -268,6 +268,7 @@ div.csl-indent {
 
 <p>I began working on Bayesian inversion during my postdoctoral research at the University of Warwick, under the supervision of Andrew Stuart. In <span class="citation" data-cites="Evaluation"><a href="#ref-Evaluation" role="doc-biblioref">[1]</a></span>, we compared a range of approximate and heuristic Bayesian inversion methods and benchmarked their performance against preconditioned Crank–Nicolson (pCN) MCMC, with applications to oil reservoir models.</p>
 <p>In subsequent work, I explored Sequential Monte Carlo methods for Bayesian inversion in the context of resin infusion into fibre reinforcements <span class="citation" data-cites="RTM"><a href="#ref-RTM" role="doc-biblioref">[2]</a></span>, motivated by applications in composite manufacturing. I have also investigated transform particle filters and related ensemble-based particle methods in <span class="citation" data-cites="Ruchi_2019"><a href="#ref-Ruchi_2019" role="doc-biblioref">[3]</a></span>, with a focus on scalable inference in high-dimensional settings.</p>
+<p>With Michael Causon and Michael Tretyakov, I developed a variational approach to estimating permeability from pressure measurements as resin fills a mould <span class="citation" data-cites="Causon2026Variational"><a href="#ref-Causon2026Variational" role="doc-biblioref">[4]</a></span>. We use one representer per observation to compute a maximum a posteriori estimate and approximate the posterior covariance. This lets us solve the linear systems for each update in the space of observations, even when the permeability field is discretised on a fine mesh.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="References">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -287,6 +288,9 @@ References
 </div>
 <div id="ref-Ruchi_2019" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[3] </div><div class="csl-right-inline">S. Ruchi, S. Dubinkina, and M. A. Iglesias, <span>“Transform-based particle filtering for elliptic bayesian inverse problems,”</span> <em>Inverse Problems</em>, vol. 35, no. 11, p. 115005, Oct. 2019, doi: <a href="https://doi.org/10.1088/1361-6420/ab30f3">10.1088/1361-6420/ab30f3</a>.</div>
+</div>
+<div id="ref-Causon2026Variational" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">M. E. Causon, M. A. Iglesias, and M. V. Tretyakov, <span>“A variational framework for <span>Bayesian</span> inversion in moving boundary <span>Darcy</span> flow.”</span> arXiv preprint, Aug. 2026. Available: <a href="https://arxiv.org/abs/2608.05317">https://arxiv.org/abs/2608.05317</a></div>
 </div>
 </div>
 </div>
