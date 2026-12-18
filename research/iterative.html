@@ -241,11 +241,17 @@ div.csl-indent {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#landweber-iteration-with-neural-operators" id="toc-landweber-iteration-with-neural-operators" class="nav-link active" data-scroll-target="#landweber-iteration-with-neural-operators">Landweber iteration with neural operators</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
-<main class="content column-page-right" id="quarto-document-content">
+<main class="content column-body" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../research/EKI.html">Methods</a></li><li class="breadcrumb-item"><a href="../research/iterative.html">Iterative Regularisation</a></li></ol></nav>
 <div class="quarto-title">
@@ -254,7 +260,7 @@ div.csl-indent {
 
 
 
-<div class="quarto-title-meta column-page-right">
+<div class="quarto-title-meta column-body">
 
     
   
@@ -267,6 +273,9 @@ div.csl-indent {
 
 
 <p>My work on iterative regularisation dates back to my PhD research, where I combined the representer method with the Levenberg–Marquardt algorithm to solve parameter identification problems arising in flow through porous media, primarily motivated by applications to oil reservoir modelling <span class="citation" data-cites="IglesiasDawson1 IglesiasDawson2 IglesiasDawson2013"><a href="#ref-IglesiasDawson1" role="doc-biblioref">[1]</a>, <a href="#ref-IglesiasDawson2" role="doc-biblioref">[2]</a>, <a href="#ref-IglesiasDawson2013" role="doc-biblioref">[3]</a></span>. I have also employed regularising Newton–CG methods for coupled flow and geomechanical models <span class="citation" data-cites="Iglesias5"><a href="#ref-Iglesias5" role="doc-biblioref">[4]</a></span>. Much of this earlier work motivated my later efforts to endow Ensemble Kalman Inversion (EKI) with regularising properties, with the aim of improving stability for ill-posed inverse problems <span class="citation" data-cites="EnsembleYO"><a href="#ref-EnsembleYO" role="doc-biblioref">[5]</a></span>. More recently, in collaboration with Shuai Lu (Fudan University), Frank Werner (University of Würzburg), and Neil Chada (The University of Hong Kong), we have investigated new variants of the Iteratively Regularised Gauss–Newton method designed to incorporate dynamic data and time-dependent observations, with applications to large-scale inverse problems <span class="citation" data-cites="ShuaiFrank"><a href="#ref-ShuaiFrank" role="doc-biblioref">[6]</a></span>.</p>
+<section id="landweber-iteration-with-neural-operators" class="level2">
+<h2 class="anchored" data-anchor-id="landweber-iteration-with-neural-operators">Landweber iteration with neural operators</h2>
+<p>With Kuo Gai, Shuai Lu and Frank Werner, I have studied how to stop Landweber iteration when a neural operator approximates the forward model and its derivative <span class="citation" data-cites="Gai2026Landweber"><a href="#ref-Gai2026Landweber" role="doc-biblioref">[7]</a></span>. Our stopping rule accounts for errors in the surrogate as well as noise in the data. We tested the method by reconstructing a spatially varying reaction coefficient in an elliptic equation.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="References">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -296,11 +305,15 @@ References
 <div id="ref-ShuaiFrank" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[6] </div><div class="csl-right-inline">N. K. Chada, M. Iglesias, S. Lu, and F. Werner, <span>“On a dynamic variant of the iteratively regularized gauss–newton method with sequential data,”</span> <em>SIAM Journal on Scientific Computing</em>, vol. 45, no. 6, pp. A3020–A3046, 2023, doi: <a href="https://doi.org/10.1137/22M1512442">10.1137/22M1512442</a>.</div>
 </div>
+<div id="ref-Gai2026Landweber" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">K. Gai, M. A. Iglesias, S. Lu, and F. Werner, <span>“Neural operator surrogates for <span>Landweber</span> iteration in solving inverse problems.”</span> arXiv preprint, Nov. 2026. Available: <a href="https://arxiv.org/abs/2611.10865">https://arxiv.org/abs/2611.10865</a></div>
+</div>
 </div>
 </div>
 </div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

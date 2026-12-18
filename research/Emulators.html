@@ -241,11 +241,18 @@ div.csl-indent {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#resin-flow-in-composite-manufacturing" id="toc-resin-flow-in-composite-manufacturing" class="nav-link active" data-scroll-target="#resin-flow-in-composite-manufacturing">Resin flow in composite manufacturing</a></li>
+  <li><a href="#learning-derivatives-for-inversion" id="toc-learning-derivatives-for-inversion" class="nav-link" data-scroll-target="#learning-derivatives-for-inversion">Learning derivatives for inversion</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
-<main class="content column-page-right" id="quarto-document-content">
+<main class="content column-body" id="quarto-document-content">
 
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../research/EKI.html">Methods</a></li><li class="breadcrumb-item"><a href="../research/Emulators.html">Deep Learning Emulators</a></li></ol></nav>
 <div class="quarto-title">
@@ -254,7 +261,7 @@ div.csl-indent {
 
 
 
-<div class="quarto-title-meta column-page-right">
+<div class="quarto-title-meta column-body">
 
     
   
@@ -266,17 +273,25 @@ div.csl-indent {
 </header>
 
 
-<p>Bayesian inverse problems are often computationally expensive, particularly for Bayesian and ensemble-based methods, as they require repeated evaluations of the forward model. In recent work, I have been exploring the use of deep learning techniques to construct surrogate models (emulators) that significantly reduce this computational burden. This line of research is primarily motivated by a resin infusion problem arising in composite manufacturing, where real-time or near–real-time inversion is essential <span class="citation" data-cites="CAUSON2024108355 Deep"><a href="#ref-CAUSON2024108355" role="doc-biblioref">[1]</a>, <a href="#ref-Deep" role="doc-biblioref">[2]</a></span>. In the most recent work <span class="citation" data-cites="Deep"><a href="#ref-Deep" role="doc-biblioref">[2]</a></span>, we employ a variant of DeepONet to emulate the predictions of resin flow into a fibre reinforcement, with the network trained using data generated from a high-fidelity simulator. The resulting emulator is then embedded within an inverse problem framework to perform efficient parameter inference. <a href="#fig-deeponet-ekI" class="quarto-xref">Figure&nbsp;1</a> illustrates the DeepONet predictions, calibrated using experimental data via Ensemble Kalman Inversion (EKI), to estimate the evolution of the resin front at different times in the presence of material defects. For comparison, we also show corresponding snapshots of the resin position obtained from laboratory experiments.</p>
+<p>Solving an inverse problem can require thousands of runs of a numerical model. I use neural networks trained on simulations to approximate the forward model, so that we can evaluate it rapidly as the inversion proceeds.</p>
+<section id="resin-flow-in-composite-manufacturing" class="level2">
+<h2 class="anchored" data-anchor-id="resin-flow-in-composite-manufacturing">Resin flow in composite manufacturing</h2>
+<p>In <a href="../research/apps/Composites.html">resin transfer moulding</a>, we want to estimate material properties while resin is still flowing through the mould. We first trained a network to predict pressure for a fixed set of sensors <span class="citation" data-cites="CAUSON2024108355"><a href="#ref-CAUSON2024108355" role="doc-biblioref">[1]</a></span>. For complex three-dimensional preforms, we used a recurrent neural network to predict how the pressure at each sensor changes over time <span class="citation" data-cites="YAN2026109783"><a href="#ref-YAN2026109783" role="doc-biblioref">[2]</a></span>.</p>
+<p>Our Deep Operator Network (DeepONet) predicts pressure and filling factor at new locations and times without retraining <span class="citation" data-cites="Deep"><a href="#ref-Deep" role="doc-biblioref">[3]</a></span>. The figure below compares laboratory measurements with predictions after calibration by Ensemble Kalman Inversion (EKI).</p>
 <div id="fig-deeponet-ekI" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-deeponet-ekI-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="Figs_for_MRE/Experiment4.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-deeponet-ekI-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1: Top: Real resin front propagation. Middle and bottom: EKI-calibrated DeepONet predictions (filling factor and pressure).
+Figure&nbsp;1: The top row shows the observed resin front. The middle and bottom rows show the filling factor and pressure predicted by the calibrated DeepONet.
 </figcaption>
 </figure>
 </div>
+</section>
+<section id="learning-derivatives-for-inversion" class="level2">
+<h2 class="anchored" data-anchor-id="learning-derivatives-for-inversion">Learning derivatives for inversion</h2>
+<p>Landweber iteration also needs information about how the model output changes with its inputs. In our <a href="../research/iterative.html#landweber-iteration-with-neural-operators">work on iterative regularisation</a>, we study when a differentiable neural operator can approximate both the forward map and its derivative accurately enough for the iteration to converge as the errors vanish <span class="citation" data-cites="Gai2026Landweber"><a href="#ref-Gai2026Landweber" role="doc-biblioref">[4]</a></span>.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="References">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -291,14 +306,21 @@ References
 <div id="ref-CAUSON2024108355" class="csl-entry" role="listitem">
 <div class="csl-left-margin">[1] </div><div class="csl-right-inline">M. E. Causon, M. A. Iglesias, M. Y. Matveev, A. Endruweit, and M. V. Tretyakov, <span>“Real-time <span>B</span>ayesian inversion in resin transfer moulding using neural surrogates,”</span> <em>Composites Part A: Applied Science and Manufacturing</em>, vol. 185, p. 108355, 2024, doi: <a href="https://doi.org/10.1016/j.compositesa.2024.108355">https://doi.org/10.1016/j.compositesa.2024.108355</a>.</div>
 </div>
+<div id="ref-YAN2026109783" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">S. Yan, M. Y. Matveev, M. E. Causon, A. Endruweit, M. A. Iglesias, and M. V. Tretyakov, <span>“Deep learning surrogates for resin impregnation of <span>3D</span> preforms with complex geometry and non-uniform material properties,”</span> <em>Composites Part A: Applied Science and Manufacturing</em>, vol. 206, p. 109783, 2026, doi: <a href="https://doi.org/10.1016/j.compositesa.2026.109783">10.1016/j.compositesa.2026.109783</a>.</div>
+</div>
 <div id="ref-Deep" class="csl-entry" role="listitem">
-<div class="csl-left-margin">[2] </div><div class="csl-right-inline">M. A. Iglesias, Michael. E. Causon, M. Y. Matveev, A. Endruweit, and M. V. Tretyakov, <span>“DeepONet-accelerated <span>B</span>ayesian inversion for moving boundary problems.”</span> 2025. Available: <a href="https://arxiv.org/abs/2512.20268">https://arxiv.org/abs/2512.20268</a></div>
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">M. A. Iglesias, M. E. Causon, M. Y. Matveev, A. Endruweit, and M. V. Tretyakov, <span>“<span>DeepONet</span>-accelerated <span>Bayesian</span> inversion for moving boundary problems,”</span> <em>Computer Methods in Applied Mechanics and Engineering</em>, vol. 457, p. 118988, 2026, doi: <a href="https://doi.org/10.1016/j.cma.2026.118988">10.1016/j.cma.2026.118988</a>.</div>
+</div>
+<div id="ref-Gai2026Landweber" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">K. Gai, M. A. Iglesias, S. Lu, and F. Werner, <span>“Neural operator surrogates for <span>Landweber</span> iteration in solving inverse problems.”</span> arXiv preprint, Nov. 2026. Available: <a href="https://arxiv.org/abs/2611.10865">https://arxiv.org/abs/2611.10865</a></div>
 </div>
 </div>
 </div>
 </div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

@@ -282,11 +282,19 @@ div.csl-indent {
 </ul>
 </div>
 </div>
-<p>We have applied Ensemble Kalman Inversion (EKI) combined with level-set parameterizations to infer subsurface electrical properties from Electrical Resistivity Tomography (ERT) data <span class="citation" data-cites="Tso1"><a href="#ref-Tso1" role="doc-biblioref">[1]</a></span>, and subsequently extended this framework to Induced Polarization measurements <span class="citation" data-cites="Tso2"><a href="#ref-Tso2" role="doc-biblioref">[2]</a></span>. Our numerical experiments demonstrate that, in contrast to standard smoothness-constrained optimization approaches, the level-set formulation enables more accurate identification of interfaces between different lithofacies.</p>
+<section id="insight" class="level2">
+<h2 class="anchored" data-anchor-id="insight">INSIGHT</h2>
+<p>Rainwater entering a slope can change the electrical resistivity of the ground before any movement is visible. In <strong>Intelligent Subsurface Imaging for GeoHazard Tracking (INSIGHT)</strong>, we are developing methods to map these changes from repeated electrical resistivity tomography (ERT) surveys.</p>
+<p>Our first case study is the Hollin Hill landslide observatory in North Yorkshire. We are combining <a href="../../research/BI.html">Bayesian inversion</a> with <a href="../../research/Emulators.html">deep learning emulators</a> to estimate how resistivity changes over time and how uncertain those estimates are. Our aim is to interpret the measurements quickly enough to track changes in subsurface moisture in near real time.</p>
+<p>I lead the project at the University of Nottingham in collaboration with the British Geological Survey, the UK Centre for Ecology &amp; Hydrology and Lancaster University. The Natural Environment Research Council (NERC) funds the project through Phase 1 of its Artificial Intelligence for Environmental Science programme (October 2026 – March 2028).</p>
+</section>
+<section id="imaging-subsurface-interfaces" class="level2">
+<h2 class="anchored" data-anchor-id="imaging-subsurface-interfaces">Imaging subsurface interfaces</h2>
+<p>We have applied Ensemble Kalman Inversion (EKI) combined with level-set parameterisations to infer subsurface electrical properties from ERT data <span class="citation" data-cites="Tso1"><a href="#ref-Tso1" role="doc-biblioref">[1]</a></span>, and subsequently extended this framework to Induced Polarization measurements <span class="citation" data-cites="Tso2"><a href="#ref-Tso2" role="doc-biblioref">[2]</a></span>. Our numerical experiments demonstrate that, in contrast to standard smoothness-constrained optimisation approaches, the level-set formulation enables more accurate identification of interfaces between different lithofacies.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="Figs_for_MRE/ERT1.svg" class="img-fluid figure-img" style="width:70.0%" alt="Schematic diagram"></p>
-<figcaption>Right: Inference of electrical Resistivity (Eggborough field) Left: Other imaging modalities to cross-validate EKI</figcaption>
+<p><img src="Figs_for_MRE/ERT1.svg" class="img-fluid figure-img" style="width:70.0%" alt="Comparison of subsurface images and the EKI resistivity reconstruction at Eggborough."></p>
+<figcaption>At Eggborough, we compared the resistivity inferred using EKI (right) with independent imaging data (left).</figcaption>
 </figure>
 </div>
 <div class="callout callout-style-default callout-note callout-titled" title="References">
@@ -311,6 +319,7 @@ References
 </div>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
